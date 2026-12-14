@@ -1,0 +1,8 @@
+{"name":"mount","props":{}}
+{"name":"debounce-settles","props":{},"steps":[{"do":"type","target":{"label":"Search"},"text":"cat"},{"advance":299},{"advance":1},{"advance":5000}]}
+{"name":"debounce-restarts","props":{},"steps":[{"do":"type","target":{"label":"Search"},"text":"do"},{"advance":200},{"do":"type","target":{"label":"Search"},"text":"g"},{"advance":200},{"advance":100}]}
+{"name":"custom-delay","props":{"delay":1000},"steps":[{"do":"type","target":{"label":"Search"},"text":"x"},{"advance":999},{"advance":1},{"do":"rerender","props":{"delay":50}},{"do":"type","target":{"label":"Search"},"text":"y"},{"advance":50}]}
+{"name":"countdown-to-zero","props":{"seconds":3},"steps":[{"do":"click","target":{"role":"button","name":"Start timer"}},{"advance":1000},{"advance":1999},{"advance":1},{"advance":10000}]}
+{"name":"countdown-stop","props":{"seconds":5},"steps":[{"do":"click","target":{"role":"button","name":"Start timer"}},{"advance":2500},{"do":"click","target":{"role":"button","name":"Stop timer"}},{"advance":5000}]}
+{"name":"unmount-while-running","props":{"seconds":5},"steps":[{"do":"click","target":{"role":"button","name":"Start timer"}},{"advance":1000},{"do":"unmount"},{"advance":5000}]}
+{"name":"unmount-while-debouncing","props":{},"steps":[{"do":"type","target":{"label":"Search"},"text":"q"},{"advance":100},{"do":"unmount"},{"advance":1000}]}

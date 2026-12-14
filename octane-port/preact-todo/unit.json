@@ -1,0 +1,6 @@
+{
+  "name": "preact-todo",
+  "source": "preact",
+  "original": { "file": "demo/preact-todo/TodoList.jsx", "export": "TodoList" },
+  "port": { "file": "demo/preact-todo/TodoList.tsrx", "export": "TodoList" }
+}

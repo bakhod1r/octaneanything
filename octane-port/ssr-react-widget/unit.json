@@ -1,0 +1,8 @@
+{
+  "name": "ssr-react-widget",
+  "source": "react",
+  "ssr": true,
+  "acceptDivergences": ["textarea-initial-caret"],
+  "original": { "file": "demo/ssr-react-widget/Widget.jsx", "export": "Widget" },
+  "port": { "file": "demo/ssr-react-widget/Widget.tsrx", "export": "Widget" }
+}

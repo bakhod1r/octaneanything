@@ -1,0 +1,1 @@
+{"name":"flip","props":{"onFlip":{"$spy":"onFlip"}},"steps":[{"do":"click","target":{"role":"switch","name":"power"}},{"do":"click","target":{"role":"switch","name":"power"}}]}

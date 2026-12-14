@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.log
+.playwright-mcp/
+site/*.html
+octane-port/*/report/
+octane-port/*/status.json
+octane-port/audit.jsonl
+octane-port/*/scenarios.suggested.jsonl
+.DS_Store

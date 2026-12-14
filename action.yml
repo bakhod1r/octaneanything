@@ -1,0 +1,132 @@
+name: octane-anything gate
+description: Run octane-anything gate for listed units (or every unit) and fail unless each one passes.
+author: octane-anything
+branding:
+  icon: check-square
+  color: green
+
+inputs:
+  version:
+    description: octane-anything version to install (npm version or dist-tag).
+    required: false
+    default: latest
+  units:
+    description: Unit names separated by spaces or newlines. Empty means every unit listed by `octane-anything map --json`.
+    required: false
+    default: ''
+  working-directory:
+    description: Project root (the folder that holds octane-port/). Its dependencies must already be installed.
+    required: false
+    default: '.'
+  allow-not-verified:
+    description: 'If "true", a "not-verified" outcome does not fail the job. A "fail" outcome always fails it.'
+    required: false
+    default: 'false'
+  gate-args:
+    description: Extra arguments for every gate run, e.g. "--seed 2026".
+    required: false
+    default: ''
+  upload-report:
+    description: 'If "true", write report/report.html for each unit (re-runs the port) and upload them as an artifact.'
+    required: false
+    default: 'false'
+  artifact-name:
+    description: Name of the uploaded report artifact.
+    required: false
+    default: octane-anything-reports
+  node-version:
+    description: Node.js version (octane-anything needs >= 22.22.2).
+    required: false
+    default: '22'
+
+outputs:
+  failed:
+    description: Number of units whose gate failed.
+    value: ${{ steps.gate.outputs.failed }}
+  not-verified:
+    description: Number of units whose gate was not verified.
+    value: ${{ steps.gate.outputs.not_verified }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Install octane-anything
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        OA_VERSION: ${{ inputs.version }}
+      run: npm install --no-save --no-audit --no-fund "octane-anything@${OA_VERSION}"
+
+    - name: Gate
+      id: gate
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        OA_UNITS: ${{ inputs.units }}
+        OA_ALLOW_NV: ${{ inputs.allow-not-verified }}
+        OA_GATE_ARGS: ${{ inputs.gate-args }}
+        OA_REPORT: ${{ inputs.upload-report }}
+      run: |
+        set -uo pipefail
+        oa() { npx --no-install octane-anything "$@"; }
+        if [ -n "${OA_UNITS//[[:space:]]/}" ]; then
+          units=$(printf '%s\n' $OA_UNITS)
+        else
+          units=$(oa map . --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{for(const u of JSON.parse(s).units||[])console.log(u.name)})')
+        fi
+        if [ -z "$units" ]; then echo "::error::no units found (octane-port/ is empty or missing)"; exit 1; fi
+        fail=0; nv=0; pass=0
+        rows=""
+        mkdir -p "$RUNNER_TEMP/oa-reports"
+        for u in $units; do
+          # shellcheck disable=SC2086
+          out=$(oa gate "$u" --json $OA_GATE_ARGS 2>"$RUNNER_TEMP/oa-gate-$u.err")
+          outcome=$(printf '%s' "$out" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s);console.log(j.outcome||(j.error?"error":"fail"))}catch{console.log("error")}})')
+          case "$outcome" in
+            pass) pass=$((pass+1)); word="pass" ;;
+            not-verified) nv=$((nv+1)); word="NOT VERIFIED" ;;
+            fail) fail=$((fail+1)); word="FAILED" ;;
+            *) fail=$((fail+1)); word="ERROR (gate did not run; see log)"; cat "$RUNNER_TEMP/oa-gate-$u.err" >&2 ;;
+          esac
+          echo "$u: $word"
+          rows="$rows| \`$u\` | $word |"$'\n'
+          if [ "$OA_REPORT" = "true" ]; then
+            if oa report "$u" --html >/dev/null 2>&1; then
+              mkdir -p "$RUNNER_TEMP/oa-reports/$u" && cp "octane-port/$u/report/report.html" "$RUNNER_TEMP/oa-reports/$u/" 2>/dev/null || true
+            fi
+          fi
+        done
+        {
+          echo "### octane-anything gate"
+          echo
+          echo "| Unit | Outcome |"
+          echo "|---|---|"
+          printf '%s' "$rows"
+          echo
+          echo "$pass passed, $fail failed, $nv not verified.$( [ "$OA_ALLOW_NV" = "true" ] && [ $nv -gt 0 ] && echo ' Not-verified units were allowed by allow-not-verified: true; they are not passes.')"
+        } >> "$GITHUB_STEP_SUMMARY"
+        echo "failed=$fail" >> "$GITHUB_OUTPUT"
+        echo "not_verified=$nv" >> "$GITHUB_OUTPUT"
+        echo "reports=$RUNNER_TEMP/oa-reports" >> "$GITHUB_OUTPUT"
+        status=0
+        if [ $fail -gt 0 ]; then echo "::error::$fail unit(s) failed the gate"; status=1; fi
+        if [ $nv -gt 0 ] && [ "$OA_ALLOW_NV" != "true" ]; then echo "::error::$nv unit(s) not verified (set allow-not-verified: true to tolerate)"; status=1; fi
+        echo "status=$status" >> "$GITHUB_OUTPUT"
+
+    - name: Upload HTML reports
+      if: ${{ always() && inputs.upload-report == 'true' }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ steps.gate.outputs.reports }}
+        if-no-files-found: warn
+
+    - name: Result
+      shell: bash
+      env:
+        OA_STATUS: ${{ steps.gate.outputs.status }}
+      run: exit "${OA_STATUS:-1}"

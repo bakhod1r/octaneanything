@@ -1,0 +1,2 @@
+{"name":"mount","props":{"variant":"primary"}}
+{"name":"click","props":{"variant":"ghost"},"steps":[{"do":"click","target":{"role":"button","name":"Press"}}]}

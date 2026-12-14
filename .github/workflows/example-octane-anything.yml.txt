@@ -1,0 +1,27 @@
+# Example: copy to .github/workflows/octane-anything.yml in YOUR project.
+# Kept with a .txt extension here so GitHub never runs it in the octane-anything
+# repository itself (this repo's demo units are checked by its own test suite).
+name: octane-anything
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      # Replace <owner>/octane-anything@<ref> with where the action is published.
+      - uses: <owner>/octane-anything@<ref>
+        with:
+          version: latest
+          units: ''                 # empty: every unit in octane-port/
+          gate-args: '--seed 2026'  # a fixed seed makes reruns reproducible
+          allow-not-verified: 'false'
+          upload-report: 'true'

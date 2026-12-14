@@ -1,0 +1,3 @@
+{"name":"mount","props":{"onChange":{"$spy":"onChange"}}}
+{"name":"rate-toggle-clear","props":{"label":"Food","onChange":{"$spy":"onChange"}},"steps":[{"do":"click","target":{"role":"button","name":"3 stars"}},{"do":"click","target":{"role":"button","name":"3 stars"}},{"do":"click","target":{"role":"button","name":"1 star"}},{"do":"click","target":{"role":"button","name":"Clear"}}]}
+{"name":"shrink-max-clamps","props":{"initial":4,"onChange":{"$spy":"onChange"}},"steps":[{"do":"rerender","props":{"max":3,"onChange":{"$spy":"onChange"}}},{"do":"rerender","props":{"max":6,"onChange":{"$spy":"onChange"}}},{"do":"click","target":{"role":"button","name":"6 stars"}}]}

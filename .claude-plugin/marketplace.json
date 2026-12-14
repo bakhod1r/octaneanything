@@ -1,0 +1,12 @@
+{
+  "name": "octane-anything",
+  "owner": { "name": "octane-anything contributors" },
+  "description": "octane-anything: check an Octane port against the component it replaces.",
+  "plugins": [
+    {
+      "name": "octane-anything",
+      "source": "./plugin",
+      "description": "Port components to Octane one at a time, checked against the original's recorded behavior. Needs the octane-anything CLI on PATH."
+    }
+  ]
+}

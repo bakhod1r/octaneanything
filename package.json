@@ -1,0 +1,158 @@
+{
+  "name": "octane-anything",
+  "version": "0.1.0",
+  "description": "Check an Octane port against the React component it replaces: record, replay, diff, gate.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "octane-anything": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "docs",
+    "skills",
+    ".codex-plugin"
+  ],
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('fs').cpSync('src/from-tests/runtime','dist/from-tests/runtime',{recursive:true})\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.tests.json",
+    "test": "npm run build && tsc -p tsconfig.tests.json && vitest run",
+    "pack-check": "node scripts/pack-check.mjs",
+    "site": "node scripts/build-site.mjs",
+    "setup:solid2": "npm install --prefix demo/solid2-counter"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0",
+    "typescript": "~6.0"
+  },
+  "peerDependencies": {
+    "@angular/compiler": ">=20",
+    "@angular/compiler-cli": ">=20",
+    "@angular/core": ">=20",
+    "@angular/platform-browser": ">=20",
+    "@babel/core": "^7",
+    "@babel/preset-typescript": "^7",
+    "@vue/compiler-sfc": ">=3.3",
+    "babel-preset-solid": "^1.8 || ^2.0.0-rc.2",
+    "octane": ">=0.35.0 <1",
+    "react": ">=18",
+    "react-dom": ">=18",
+    "solid-js": "^1.8 || ^2",
+    "svelte": ">=4",
+    "vue": ">=3.3",
+    "zone.js": "*",
+    "vite": ">=5",
+    "@octanejs/codemod": "*",
+    "preact": "^10",
+    "@solidjs/web": "^2",
+    "@vue/server-renderer": ">=3.3"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    },
+    "@vue/compiler-sfc": {
+      "optional": true
+    },
+    "svelte": {
+      "optional": true
+    },
+    "solid-js": {
+      "optional": true
+    },
+    "babel-preset-solid": {
+      "optional": true
+    },
+    "@babel/core": {
+      "optional": true
+    },
+    "@babel/preset-typescript": {
+      "optional": true
+    },
+    "@angular/core": {
+      "optional": true
+    },
+    "@angular/compiler": {
+      "optional": true
+    },
+    "@angular/compiler-cli": {
+      "optional": true
+    },
+    "@angular/platform-browser": {
+      "optional": true
+    },
+    "zone.js": {
+      "optional": true
+    },
+    "vite": {
+      "optional": true
+    },
+    "@octanejs/codemod": {
+      "optional": true
+    },
+    "preact": {
+      "optional": true
+    },
+    "@solidjs/web": {
+      "optional": true
+    },
+    "@vue/server-renderer": {
+      "optional": true
+    }
+  },
+  "keywords": [
+    "octane",
+    "react",
+    "migration",
+    "parity",
+    "testing"
+  ],
+  "devDependencies": {
+    "@angular/common": "^22.3.3",
+    "@angular/compiler": "^22.3.3",
+    "@angular/compiler-cli": "^22.3.3",
+    "@angular/core": "^22.3.3",
+    "@angular/forms": "^22.3.3",
+    "@angular/platform-browser": "^22.3.3",
+    "@babel/core": "^7.29.19",
+    "@babel/preset-typescript": "^7.29.17",
+    "@tsrx/oxc": "^0.24.0",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vue/compiler-sfc": "^3.5.47",
+    "babel-preset-solid": "^1.9.19",
+    "octane": "^0.35.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-paginate": "^8.3.0",
+    "rxjs": "^7.8.2",
+    "solid-js": "^1.9.21",
+    "svelte": "^5.61.0",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.47",
+    "zone.js": "^0.16.4",
+    "preact": "^10.29.8",
+    "@preact/signals": "^2.12.0",
+    "svelte4": "npm:svelte@4.2.20",
+    "@vue/server-renderer": ">=3.3"
+  },
+  "exports": {
+    ".": "./dist/cli.js",
+    "./vite": "./dist/vite.js",
+    "./package.json": "./package.json"
+  }
+}

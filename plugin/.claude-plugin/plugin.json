@@ -1,0 +1,7 @@
+{
+  "name": "octane-anything",
+  "version": "0.1.0",
+  "description": "Port components to Octane one at a time and prove each port behaves like the original: record, replay, diff, gate.",
+  "license": "MIT",
+  "keywords": ["octane", "react", "vue", "svelte", "solid", "angular", "migration"]
+}

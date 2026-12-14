@@ -1,0 +1,7 @@
+{
+  "name": "ssr-vue-widget",
+  "source": "vue",
+  "ssr": true,
+  "original": { "file": "demo/ssr-vue-widget/Widget.vue", "export": "default" },
+  "port": { "file": "demo/ssr-vue-widget/Widget.tsrx", "export": "Widget" }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "counter",
+  "source": "react",
+  "original": { "file": "demo/counter/Counter.tsx", "export": "Counter" },
+  "port": { "file": "demo/counter/Counter.tsrx", "export": "Counter" }
+}

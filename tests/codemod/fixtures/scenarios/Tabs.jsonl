@@ -1,0 +1,1 @@
+{"name":"switch-tabs","props":{},"steps":[{"do":"click","target":{"role":"button","name":"Two"}},{"do":"click","target":{"role":"button","name":"One"}}]}

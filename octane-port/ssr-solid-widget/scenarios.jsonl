@@ -1,0 +1,2 @@
+{"name":"mount","props":{"title":"Tasks <&> \"q\"","items":[{"id":1,"name":"Alpha"},{"id":2,"name":"Beta & co","done":true},{"id":3,"name":"Gamma"}],"initialName":"Ann","plan":"pro"}}
+{"name":"interact","props":{"title":"Tasks","items":[{"id":1,"name":"Alpha"},{"id":2,"name":"Beta","done":true}],"initialName":"","plan":"free"},"steps":[{"do":"click","target":{"role":"button","name":"Add"}},{"do":"type","target":{"label":"Name"},"text":"Bob"},{"do":"uncheck","target":{"label":"Agree"}},{"do":"click","target":{"role":"button","name":"Add"}}]}

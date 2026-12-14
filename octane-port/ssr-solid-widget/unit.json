@@ -1,0 +1,7 @@
+{
+  "name": "ssr-solid-widget",
+  "source": "solid",
+  "ssr": true,
+  "original": { "file": "demo/ssr-solid-widget/Widget.jsx", "export": "Widget" },
+  "port": { "file": "demo/ssr-solid-widget/Widget.tsrx", "export": "Widget" }
+}

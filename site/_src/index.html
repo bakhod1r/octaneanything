@@ -1,0 +1,70 @@
+<section class="hero" aria-labelledby="hero-title">
+<div>
+<p class="eyebrow">Behavioral diff for Octane ports</p>
+<h1 id="hero-title">Port to Octane. <span class="mono">Prove</span> it behaves the same.</h1>
+<p class="lead">Record the original component under scripted interactions, replay them on the <code>.tsrx</code> port, see every difference, and gate it with held-out fuzz cases.</p>
+<div class="actions"><a class="button" href="getting-started.html">Get started</a><a class="button secondary" href="how-it-works.html">How it works</a></div>
+<p class="note">Runs locally under Node and jsdom. No account, no telemetry, no network calls. Not yet published to npm: run it from a clone.</p>
+</div>
+<div class="terminal" role="img" aria-label="Terminal: diff finds a wrong port, gate passes the correct one">
+<div class="bar" aria-hidden="true"><span></span><span></span><span></span></div>
+<pre><code><span class="prompt">$</span> octane-anything diff counter-wrong
+<span class="bad">2/3 scenarios match</span>
+- click-four-times, after step 3
+  text: expected "Count: 1", got "Count: 0"
+
+<span class="prompt">$</span> octane-anything gate counter --seed 1
+<span class="ok">pass</span>  scenarios    3/3 match
+<span class="ok">pass</span>  held-out     50/50 fresh, 50/50 perturbed
+<span class="ok">pass</span>  quality      6 interacting steps
+<span class="ok">Gate passed.</span></code></pre>
+</div>
+</section>
+
+<section aria-labelledby="problem">
+<h2 id="problem">The problem</h2>
+<p>Rewriting a React, Preact, Vue, Svelte, Solid, Angular or plain JS component in Octane is the easy part. Knowing the port <em>behaves</em> the same is not. Octane's codemod rewrites code and its CLI reports compiler diagnostics, but neither checks behavior, and a port that compiles can still keep React's <code>onChange</code> on a text field, where Octane uses the native change event and typing does nothing.</p>
+<p>octane-anything compares behavior, not source. It stops at the first place the two differ and says where.</p>
+</section>
+
+<section aria-labelledby="steps">
+<h2 id="steps">How it works</h2>
+<ol class="steps">
+<li><strong>bridge</strong> creates a unit for one component: <code>unit.json</code>, starter scenarios found by mounting the original, and a port stub.</li>
+<li><strong>record</strong> runs every scenario against the original twice and refuses any that behave differently between runs. The recording stores hashes of the original and its files.</li>
+<li><strong>Port</strong> the component to a <code>.tsrx</code> file by hand or with your coding agent.</li>
+<li><strong>diff</strong> replays the same scenarios on the port and compares DOM, form state, focus, callbacks, console output, errors and leftover timers after every step.</li>
+<li><strong>gate</strong> adds fresh held-out fuzz cases, compiler diagnostics and import checks, then passes, fails or reports not verified. <a href="how-it-works.html">Details</a>.</li>
+</ol>
+</section>
+
+<section aria-labelledby="quickstart">
+<h2 id="quickstart">Quick start</h2>
+<p>These commands and outputs come from the <a href="getting-started.html">README</a>; the demo units live in the repository.</p>
+{{QUICKSTART}}
+<p>Next: <a href="getting-started.html">the full walkthrough and command list</a>.</p>
+</section>
+
+<section aria-labelledby="sources">
+<h2 id="sources">Supported sources</h2>
+<p>A source is listed as tested only when a demo was recorded, a planted wrong port was caught and the correct port passed in <code>selftest</code>. <a href="status.html">Status</a> lists exactly what ran.</p>
+{{SOURCES_TABLE}}
+</section>
+
+<section aria-labelledby="limits">
+<h2 id="limits">What a pass does not mean</h2>
+<p>Only the inputs that ran were compared. jsdom is not a browser: no layout, real focus, paint or CSS, and styling is not compared. See <a href="reference.html#limits">Limits</a> and <a href="reference.html#what-scenarios-cannot-observe">what scenarios cannot observe</a>.</p>
+</section>
+
+<section aria-labelledby="links">
+<h2 id="links">Links</h2>
+<ul class="links-grid">
+<li><a href="getting-started.html"><strong>Getting started</strong><span>Install, demo, commands</span></a></li>
+<li><a href="how-it-works.html"><strong>How it works</strong><span>Units, scenarios, observations, gate checks</span></a></li>
+<li><a href="reference.html"><strong>Reference</strong><span>Fake clock, fuzzing, confidence, SSR, limits</span></a></li>
+<li><a href="decisions.html"><strong>Decisions</strong><span>Design choices and known framework divergences</span></a></li>
+<li><a href="status.html"><strong>Status</strong><span>Exactly what was run and passed</span></a></li>
+<li><a href="codex.html"><strong>Codex</strong><span>Use it as a Codex plugin or MCP server</span></a></li>
+<li><a class="repo-link" href="{{GITHUB_URL}}"><strong>Source</strong><span>GitHub repository</span></a></li>
+</ul>
+</section>

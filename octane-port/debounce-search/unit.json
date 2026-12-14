@@ -1,0 +1,7 @@
+{
+  "name": "debounce-search",
+  "source": "react",
+  "original": { "file": "demo/debounce-search/SearchBox.tsx", "export": "SearchBox" },
+  "port": { "file": "demo/debounce-search/SearchBox.tsrx", "export": "SearchBox" },
+  "clock": "fake"
+}

@@ -1,0 +1,6 @@
+<div #box *ngIf="heroes$ | async as heroes">
+  <span *ngFor="let h of heroes">{{ h | uppercase }}</span>
+  <b *appHighlight>hi</b>
+  <input [(ngModel)]="name" />
+  <ng-content select="[slot]"></ng-content>
+</div>

@@ -1,0 +1,1 @@
+{"name":"open-close","props":{"title":"T","body":"B"},"steps":[{"do":"click","target":{"role":"button","name":"T"}},{"do":"rerender","props":{"title":"T","body":"C"}},{"do":"click","target":{"role":"button","name":"T"}}]}

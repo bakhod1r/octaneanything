@@ -1,0 +1,1 @@
+{"name":"double-twice","props":{},"steps":[{"do":"click","target":{"role":"button","name":"double"}},{"do":"click","target":{"role":"button","name":"double"}}]}

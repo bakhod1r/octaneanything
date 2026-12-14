@@ -1,0 +1,6 @@
+{
+  "name": "signup-form",
+  "source": "react",
+  "original": { "file": "demo/signup-form/SignupForm.tsx", "export": "SignupForm" },
+  "port": { "file": "demo/signup-form/SignupForm.tsrx", "export": "SignupForm" }
+}

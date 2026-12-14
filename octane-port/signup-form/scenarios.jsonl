@@ -1,0 +1,5 @@
+{"name":"mount","props":{"onSubmit":{"$spy":"onSubmit"}}}
+{"name":"empty-submit-shows-error","props":{"onSubmit":{"$spy":"onSubmit"}},"steps":[{"do":"click","target":{"role":"button","name":"Create account"}}]}
+{"name":"fill-and-submit","props":{"onSubmit":{"$spy":"onSubmit"}},"steps":[{"do":"type","target":{"label":"Name"},"text":"  Ada  "},{"do":"check","target":{"label":"Send me the newsletter"}},{"do":"select","target":{"label":"Plan"},"option":"PRO"},{"do":"click","target":{"role":"button","name":"Create account"}}]}
+{"name":"length-limit-rejects-edits","props":{"onSubmit":{"$spy":"onSubmit"},"initialName":"Grace"},"steps":[{"do":"type","target":{"label":"Name"},"text":" Hopper-Lovelace"},{"do":"blur","target":{"label":"Name"}}]}
+{"name":"error-clears-after-fix","props":{"onSubmit":{"$spy":"onSubmit"},"plans":["basic","plus"]},"steps":[{"do":"submit","target":{"role":"form","name":"Sign up"}},{"do":"type","target":{"label":"Name"},"text":"Lin"},{"do":"keydown","target":{"label":"Name"},"key":"Enter"},{"do":"uncheck","target":{"label":"Send me the newsletter"}}]}

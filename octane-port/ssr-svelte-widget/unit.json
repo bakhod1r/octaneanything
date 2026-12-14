@@ -1,0 +1,7 @@
+{
+  "name": "ssr-svelte-widget",
+  "source": "svelte",
+  "ssr": true,
+  "original": { "file": "demo/ssr-svelte-widget/Widget.svelte", "export": "default" },
+  "port": { "file": "demo/ssr-svelte-widget/Widget.tsrx", "export": "Widget" }
+}

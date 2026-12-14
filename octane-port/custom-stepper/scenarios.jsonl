@@ -1,0 +1,3 @@
+{"name":"mount","props":{"value":3,"onChange":{"$spy":"onChange"}}}
+{"name":"up-to-max","props":{"max":2,"onChange":{"$spy":"onChange"}},"steps":[{"do":"click","target":{"role":"button","name":"Increase"}},{"do":"click","target":{"role":"button","name":"Increase"}},{"do":"click","target":{"role":"button","name":"Increase"}},{"do":"click","target":{"role":"button","name":"Decrease"}}]}
+{"name":"options-clamp","props":{"value":8,"onChange":{"$spy":"onChange"}},"steps":[{"do":"rerender","props":{"max":5,"onChange":{"$spy":"onChange"}}},{"do":"click","target":{"role":"button","name":"Decrease"}}]}

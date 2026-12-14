@@ -1,0 +1,6 @@
+{
+  "name": "filter-list",
+  "source": "react",
+  "original": { "file": "demo/filter-list/FilterList.tsx", "export": "FilterList" },
+  "port": { "file": "demo/filter-list/FilterList.tsrx", "export": "FilterList" }
+}

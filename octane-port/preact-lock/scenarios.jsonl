@@ -1,0 +1,2 @@
+{"name":"reject-letter","props":{},"steps":[{"do":"type","target":{"label":"Digits"},"text":"1a2"}]}
+{"name":"digits-only","props":{},"steps":[{"do":"type","target":{"label":"Digits"},"text":"42"},{"do":"clear","target":{"label":"Digits"}},{"do":"type","target":{"label":"Digits"},"text":"7"}]}

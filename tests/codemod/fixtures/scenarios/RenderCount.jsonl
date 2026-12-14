@@ -1,0 +1,1 @@
+{"name":"bump-read","props":{},"steps":[{"do":"click","target":{"role":"button","name":"bump"}},{"do":"click","target":{"role":"button","name":"bump"}},{"do":"click","target":{"role":"button","name":"read"}}]}

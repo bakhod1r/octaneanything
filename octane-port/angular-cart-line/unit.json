@@ -1,0 +1,10 @@
+{
+  "name": "angular-cart-line",
+  "source": "angular",
+  "original": { "file": "demo/angular-cart-line/cart-line.component.ts", "export": "CartLine" },
+  "port": { "file": "demo/angular-cart-line/CartLine.tsrx", "export": "CartLine" },
+  "interface": {
+    "events": { "quantityChange": "onQuantityChange" },
+    "confirmed": true
+  }
+}

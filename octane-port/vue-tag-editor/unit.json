@@ -1,0 +1,11 @@
+{
+  "name": "vue-tag-editor",
+  "source": "vue",
+  "original": { "file": "demo/vue-tag-editor/TagEditor.vue", "export": "default" },
+  "port": { "file": "demo/vue-tag-editor/TagEditor.tsrx", "export": "TagEditor" },
+  "interface": {
+    "props": { "initial": "initialTags" },
+    "events": { "change": "onTagsChange", "full": "onFull" },
+    "confirmed": true
+  }
+}

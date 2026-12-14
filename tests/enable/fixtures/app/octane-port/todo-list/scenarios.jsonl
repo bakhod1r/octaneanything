@@ -1,0 +1,2 @@
+{"name":"flow","props":{"initial":["milk","eggs"]},"steps":[{"do":"click","target":{"label":"star milk"}},{"do":"type","target":{"label":"new todo"},"text":"bread"},{"do":"click","target":{"role":"button","name":"add"}},{"do":"click","target":{"label":"toggle eggs"}},{"do":"click","target":{"label":"remove milk"}},{"do":"rerender","props":{"initial":["zzz"]}}]}
+{"name":"empty-add","props":{},"steps":[{"do":"click","target":{"role":"button","name":"add"}},{"do":"type","target":{"label":"new todo"},"text":"  "},{"do":"click","target":{"role":"button","name":"add"}}]}

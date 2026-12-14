@@ -1,0 +1,11 @@
+{
+  "name": "svelte4-rating",
+  "source": "svelte4",
+  "original": { "file": "demo/svelte4-rating/Rating.svelte", "export": "default" },
+  "port": { "file": "demo/svelte4-rating/Rating.tsrx", "export": "Rating" },
+  "interface": {
+    "props": { "onbind:last": "onLastChange" },
+    "events": { "change": "onChange" },
+    "confirmed": true
+  }
+}

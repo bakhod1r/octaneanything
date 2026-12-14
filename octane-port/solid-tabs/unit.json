@@ -1,0 +1,6 @@
+{
+  "name": "solid-tabs",
+  "source": "solid",
+  "original": { "file": "demo/solid-tabs/Tabs.tsx", "export": "Tabs" },
+  "port": { "file": "demo/solid-tabs/Tabs.tsrx", "export": "Tabs" }
+}

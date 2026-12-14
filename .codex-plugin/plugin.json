@@ -1,0 +1,37 @@
+{
+  "name": "octane-anything",
+  "version": "0.1.0",
+  "description": "Port React, Preact, Vue, Svelte, Solid, Angular or plain-JS components to Octane one at a time, and prove each port behaves like the original: record the original, diff the .tsrx port against the recording, fuzz with held-out cases, gate. Needs the octane-anything CLI (npx octane-anything) in the project.",
+  "author": {
+    "name": "octane-anything contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "octane",
+    "migration",
+    "port",
+    "react",
+    "vue",
+    "svelte",
+    "solid",
+    "angular",
+    "differential-testing"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "octane-anything",
+    "shortDescription": "Port components to Octane, checked against the original",
+    "longDescription": "octane-anything records how an original UI component behaves, replays the same scenarios against its Octane port, shows every difference, fuzzes with held-out inputs and gates the port. Use it when migrating components to Octane or checking that an Octane port matches the component it replaces.",
+    "developerName": "octane-anything contributors",
+    "category": "Engineering",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Port src/Counter.tsx to Octane and gate it",
+      "Check whether my Octane port matches the original component"
+    ],
+    "screenshots": []
+  }
+}

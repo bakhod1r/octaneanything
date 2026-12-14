@@ -1,0 +1,13 @@
+{
+  "name": "solid2-counter-demo",
+  "private": true,
+  "description": "Nested project: Solid 2 cannot share node_modules with the root's solid-js 1 (@solidjs/web peer-depends on solid-js 2). Install with: npm install --prefix demo/solid2-counter",
+  "devDependencies": {
+    "@babel/core": "7.29.19",
+    "@babel/preset-typescript": "7.29.17",
+    "@solidjs/web": "2.0.5",
+    "babel-preset-solid": "2.0.0-rc.2",
+    "octane": "^0.35.0",
+    "solid-js": "2.0.5"
+  }
+}

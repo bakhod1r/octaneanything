@@ -1,0 +1,7 @@
+{
+  "name": "custom-stepper",
+  "source": "custom",
+  "adapter": "demo/custom-stepper/adapter.js",
+  "original": { "file": "demo/custom-stepper/stepper.js", "export": "Stepper" },
+  "port": { "file": "demo/custom-stepper/Stepper.tsrx", "export": "Stepper" }
+}

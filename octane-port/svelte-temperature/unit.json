@@ -1,0 +1,6 @@
+{
+  "name": "svelte-temperature",
+  "source": "svelte",
+  "original": { "file": "demo/svelte-temperature/TempConverter.svelte", "export": "default" },
+  "port": { "file": "demo/svelte-temperature/TempConverter.tsrx", "export": "TempConverter" }
+}

@@ -1,0 +1,1 @@
+{"name":"inc-3","props":{"start":2,"onChange":{"$spy":"onChange"}},"steps":[{"do":"click","target":{"role":"button","name":"inc"}},{"do":"click","target":{"role":"button","name":"inc"}},{"do":"rerender","props":{"start":9}}]}

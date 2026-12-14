@@ -1,0 +1,12 @@
+{
+  "name": "todo-item",
+  "source": "react",
+  "original": {
+    "file": "src/TodoItem.tsx",
+    "export": "TodoItem"
+  },
+  "port": {
+    "file": "src/TodoItem.tsrx",
+    "export": "TodoItem"
+  }
+}

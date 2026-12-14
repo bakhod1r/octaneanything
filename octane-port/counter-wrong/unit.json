@@ -1,0 +1,7 @@
+{
+  "name": "counter-wrong",
+  "source": "react",
+  "original": { "file": "demo/counter/Counter.tsx", "export": "Counter" },
+  "port": { "file": "demo/counter/Counter.wrong.tsrx", "export": "Counter" },
+  "note": "Deliberately wrong port for the README. Its gate is expected to fail."
+}

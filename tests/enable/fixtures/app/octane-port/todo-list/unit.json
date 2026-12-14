@@ -1,0 +1,12 @@
+{
+  "name": "todo-list",
+  "source": "react",
+  "original": {
+    "file": "src/TodoList.tsx",
+    "export": "TodoList"
+  },
+  "port": {
+    "file": "src/TodoList.tsrx",
+    "export": "TodoList"
+  }
+}

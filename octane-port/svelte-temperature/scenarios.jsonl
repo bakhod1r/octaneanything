@@ -1,0 +1,4 @@
+{"name":"mount","props":{"onChange":{"$spy":"onChange"}}}
+{"name":"buttons","props":{"initial":5,"onChange":{"$spy":"onChange"}},"steps":[{"do":"click","target":{"role":"button","name":"-10"}},{"do":"click","target":{"role":"button","name":"+10"}},{"do":"click","target":{"role":"button","name":"+10"}},{"do":"click","target":{"role":"button","name":"+10"}}]}
+{"name":"type-and-clear","props":{"onChange":{"$spy":"onChange"}},"steps":[{"do":"clear","target":{"label":"Celsius"}},{"do":"type","target":{"label":"Celsius"},"text":"-4"},{"do":"blur","target":{"label":"Celsius"}}]}
+{"name":"new-callback-reruns-effect","props":{"initial":31,"onChange":{"$spy":"first"}},"steps":[{"do":"rerender","props":{"initial":0,"onChange":{"$spy":"second"}}}]}

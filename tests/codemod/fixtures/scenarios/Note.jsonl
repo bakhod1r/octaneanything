@@ -1,0 +1,1 @@
+{"name":"type-note","props":{},"steps":[{"do":"type","target":{"role":"textbox","name":"note"},"text":"hello"}]}

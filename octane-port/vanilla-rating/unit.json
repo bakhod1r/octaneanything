@@ -1,0 +1,17 @@
+{
+  "name": "vanilla-rating",
+  "source": "vanilla",
+  "shape": "container",
+  "original": {
+    "file": "demo/vanilla-rating/rating.js",
+    "export": "createRating"
+  },
+  "port": {
+    "file": "demo/vanilla-rating/Rating.tsrx",
+    "export": "Rating"
+  },
+  "ignore": [
+    "focus"
+  ],
+  "note": "The original rebuilds its DOM on every change, so the clicked button loses focus; the Octane port keeps the node and its focus. Reviewed: focus is not compared for this unit."
+}

@@ -1,0 +1,2 @@
+{"name":"mount","props":{"onKey":{"$spy":"onKey"}},"steps":[]}
+{"name":"type","props":{"onKey":{"$spy":"onKey"}},"steps":[{"do":"type","target":{"role":"textbox","name":"Box"},"text":"ab"}]}

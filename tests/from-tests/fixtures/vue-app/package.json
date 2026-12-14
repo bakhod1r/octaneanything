@@ -1,0 +1,1 @@
+{"name":"sample-vue-app","private":true,"type":"module","scripts":{"test":"vitest run"},"dependencies":{"vue":"^3.5.47"},"devDependencies":{"@vitejs/plugin-vue":"^5.2.4","@vue/test-utils":"^2.6.0","jsdom":"^25.0.1","vitest":"^3.2.7"}}

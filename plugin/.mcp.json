@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "octane-anything": {
+      "command": "octane-anything",
+      "args": ["mcp"]
+    }
+  }
+}
