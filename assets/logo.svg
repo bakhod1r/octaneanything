@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="120" viewBox="0 0 560 120" role="img" aria-labelledby="t">
+  <title id="t">octane-anything</title>
+  <style>
+    .mark-a { fill: none; stroke: #64748b; stroke-width: 6; }
+    .mark-b { fill: #16a34a; fill-opacity: 0.12; stroke: #16a34a; stroke-width: 6; }
+    .check { fill: none; stroke: #16a34a; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+    .word { font: 700 44px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #0f172a; }
+    .dim { fill: #64748b; }
+    @media (prefers-color-scheme: dark) {
+      .word { fill: #f1f5f9; }
+      .dim { fill: #94a3b8; }
+      .mark-a { stroke: #94a3b8; }
+      .mark-b { stroke: #22c55e; fill: #22c55e; }
+      .check { stroke: #22c55e; }
+    }
+  </style>
+  <rect class="mark-a" x="14" y="14" width="64" height="64" rx="14"/>
+  <rect class="mark-b" x="42" y="42" width="64" height="64" rx="14"/>
+  <path class="check" d="M58 75 l11 11 l22 -24"/>
+  <text class="word" x="130" y="76">octane<tspan class="dim">-</tspan>anything</text>
+</svg>

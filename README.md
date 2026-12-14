@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.svg" alt="octane-anything" width="420"></p>
+
 # octane-anything
 
 **Check an Octane port against the component it replaces: React, Preact, Vue, Svelte, Solid, Angular or plain JS.**
