@@ -154,5 +154,13 @@
     ".": "./dist/cli.js",
     "./vite": "./dist/vite.js",
     "./package.json": "./package.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bakhod1r/octaneanything.git"
+  },
+  "homepage": "https://bakhod1r.github.io/octaneanything/",
+  "bugs": {
+    "url": "https://github.com/bakhod1r/octaneanything/issues"
   }
 }
