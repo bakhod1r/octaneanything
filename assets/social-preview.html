@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>octane-anything social preview</title>
+<style>
+  html, body { margin: 0; }
+  body {
+    width: 1280px; height: 640px; overflow: hidden; box-sizing: border-box;
+    background: radial-gradient(1200px 600px at 85% 20%, #14301f 0%, #0b1120 55%) #0b1120;
+    color: #f1f5f9; font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: 72px 80px; display: grid; grid-template-columns: 1fr 520px; gap: 56px; align-items: center;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; font: 700 30px/1 "JetBrains Mono", ui-monospace, Menlo, monospace; }
+  .brand i { width: 18px; height: 18px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 6px #14301f; }
+  h1 { font-size: 64px; line-height: 1.05; letter-spacing: -0.03em; margin: 40px 0 24px; font-weight: 800; }
+  h1 em { font-style: normal; color: #22c55e; font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+  p { font-size: 24px; line-height: 1.45; color: #a3b1c6; margin: 0 0 36px; }
+  .built { display: flex; align-items: center; gap: 14px; color: #8b9ab0; font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .built img { height: 34px; }
+  .term { background: #070c18; border: 1px solid #334155; border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgb(0 0 0 / 0.45); }
+  .bar { display: flex; gap: 8px; padding: 14px 16px; border-bottom: 1px solid #1e293b; }
+  .bar span { width: 12px; height: 12px; border-radius: 50%; background: #334155; }
+  pre { margin: 0; padding: 22px 24px 26px; font: 17px/1.7 "JetBrains Mono", ui-monospace, Menlo, monospace; color: #e2e8f0; }
+  .d { color: #8b9ab0; } .ok { color: #4ade80; } .bad { color: #f87171; }
+</style>
+</head>
+<body>
+<div>
+  <div class="brand"><i></i>octane-anything</div>
+  <h1>Port to Octane.<br><em>Prove</em> it behaves<br>the same.</h1>
+  <p>Record the original component, replay it on the port, diff every step, gate with held-out fuzz.</p>
+  <div class="built"><span>Built for</span><img src="octane-icon.svg" alt="Octane"></div>
+</div>
+<div class="term">
+  <div class="bar"><span></span><span></span><span></span></div>
+<pre><span class="d">$</span> octane-anything diff counter-wrong
+<span class="bad">2/3 scenarios match</span>
+  text: expected "Count: 1", got "Count: 0"
+
+<span class="d">$</span> octane-anything gate counter
+<span class="ok">pass</span>  scenarios   3/3 match
+<span class="ok">pass</span>  held-out    50/50 fresh, 50/50 perturbed
+<span class="ok">Gate passed.</span></pre>
+</div>
+</body>
+</html>

@@ -1,4 +1,5 @@
-<p align="center"><img src="assets/logo.svg" alt="octane-anything" width="420"></p>
+<h1 align="center"><img src="assets/logo.svg" alt="octane-anything" width="420"></h1>
+
 <p align="center">
   <sub>Built for</sub><br>
   <a href="https://github.com/octanejs/octane"><picture>
@@ -6,15 +7,12 @@
     <img src="assets/octane-icon-black.svg" alt="Octane" height="36">
   </picture></a>
 </p>
-<p align="center"><sub>Unofficial tool. Not affiliated with or endorsed by the Octane project. The Octane logo belongs to its authors.</sub></p>
-
-# octane-anything
 
 **Check an Octane port against the component it replaces: React, Preact, Vue, Svelte, Solid, Angular or plain JS.**
 
 You (or your coding agent) rewrite a component in [Octane](https://github.com/octanejs/octane). octane-anything records how the original behaves under scripted user interactions, replays the same interactions against the port, shows the first place they differ, and decides when the port is done. It runs locally under Node and jsdom. It needs no account, sends no telemetry and makes no network calls.
 
-> Unofficial. This project is not affiliated with or endorsed by the Octane project. The approach (record the original, replay against the port, diff, gate) comes from [Rust Anything](https://github.com/erkamyaman/rust-anything), which does this for ports to Rust.
+> Unofficial. This project is not affiliated with or endorsed by the Octane project, and the Octane logo belongs to its authors. The approach (record the original, replay against the port, diff, gate) comes from [Rust Anything](https://github.com/erkamyaman/rust-anything), which does this for ports to Rust.
 
 Octane already ships a codemod (`@octanejs/codemod`) that rewrites React code and a CLI that reports compiler diagnostics. Neither checks that the port *behaves* like the original. That is what this tool does.
 
