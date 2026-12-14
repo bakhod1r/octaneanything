@@ -200,6 +200,14 @@ details.toc ul { columns: 2 14rem; margin: 0.25rem 0 0.5rem; padding-left: 1.25r
 .links-grid a strong { display: block; color: var(--link); margin-bottom: 0.2rem; }
 .links-grid a span { color: var(--muted); font-size: 0.92rem; }
 
+.built-for { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 1rem; color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.built-for img { height: 28px; width: auto; }
+.built-for .on-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  .built-for .on-light { display: none; }
+  .built-for .on-dark { display: inline; }
+}
+
 /* Footer */
 .site-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; padding: 1.5rem 0 2.5rem; background: var(--surface); }
 .site-footer p { margin: 0.25rem 0; }

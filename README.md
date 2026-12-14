@@ -1,4 +1,12 @@
 <p align="center"><img src="assets/logo.svg" alt="octane-anything" width="420"></p>
+<p align="center">
+  <sub>Built for</sub><br>
+  <a href="https://github.com/octanejs/octane"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/octane-icon.svg">
+    <img src="assets/octane-icon-black.svg" alt="Octane" height="36">
+  </picture></a>
+</p>
+<p align="center"><sub>Unofficial tool. Not affiliated with or endorsed by the Octane project. The Octane logo belongs to its authors.</sub></p>
 
 # octane-anything
 
@@ -30,10 +38,17 @@ Octane already ships a codemod (`@octanejs/codemod`) that rewrites React code an
 
 ## Install
 
-Node >= 22.22.2. Not yet published to npm; run it from a clone:
+Node >= 22.22.2. Not on npm yet; install the release tarball into the project you are porting:
 
 ```sh
-git clone <this repository> octane-anything
+npm i -D https://github.com/bakhod1r/octaneanything/releases/download/v0.1.0/octane-anything-0.1.0.tgz
+npx octane-anything doctor
+```
+
+Or work from a clone (needed for the demos below):
+
+```sh
+git clone https://github.com/bakhod1r/octaneanything.git octane-anything
 cd octane-anything
 npm install
 npm run build
